@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0038D8" />
-  <title>Ek Kotha — Messaging & Business</title>
+  <title>Ek Kotha — Messaging</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="https://i.postimg.cc/qvP4tgS2/20261115-084841.png" />
   <link rel="apple-touch-icon" href="https://i.postimg.cc/qvP4tgS2/20261115-084841.png" />
@@ -256,7 +256,6 @@
       background: var(--surface); color: var(--text); font-size: 0.95rem; font-family: inherit; outline: none;
     }
     input:focus, textarea:focus, select:focus { border-color: var(--primary); }
-    textarea { resize: vertical; min-height: 76px; }
 
     .avatar {
       width: 46px; height: 46px; border-radius: 50%; color: #fff; font-weight: 700;
@@ -288,12 +287,6 @@
       background: var(--primary); color: #fff; font-size: 0.72rem; font-weight: 700;
       min-width: 20px; height: 20px; border-radius: 99px; padding: 0 6px; display: grid; place-items: center; flex-shrink: 0;
     }
-
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; text-align: center; }
-    .stat-val { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
-    .stat-lbl { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
 
     /* FULL-HEIGHT MESSAGING SCREEN */
     #screen-chat-room {
@@ -392,11 +385,6 @@
       background: var(--surface); padding: 8px 12px; border-radius: 14px;
       border-left: 4px solid var(--primary); font-size: 0.82rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     }
-    .quick-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
-    .chip {
-      white-space: nowrap; padding: 5px 11px; border-radius: 99px; font-size: 0.76rem; font-weight: 600;
-      background: var(--surface); border: 1px solid var(--border); color: var(--text); cursor: pointer;
-    }
 
     /* Settings Card & Toggle Switches */
     .settings-group {
@@ -429,29 +417,6 @@
     }
     .switch.on { background: var(--primary); }
     .switch.on::after { transform: translateX(20px); }
-
-    /* Call Overlays */
-    .overlay {
-      position: fixed; inset: 0; z-index: 100;
-      background: linear-gradient(180deg, #061333 0%, #03091a 100%);
-      color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-      padding: 46px 20px;
-    }
-    .video-stage { position: relative; width: 100%; flex: 1; background: #000; border-radius: 20px; overflow: hidden; margin: 14px 0; }
-    #remote-video { width: 100%; height: 100%; object-fit: cover; }
-    #local-video {
-      position: absolute; bottom: 12px; right: 12px; width: 105px; height: 150px;
-      object-fit: cover; border-radius: 14px; border: 2px solid #3b82f6; background: #111;
-    }
-    .call-controls { display: flex; gap: 18px; align-items: center; justify-content: center; }
-    .call-btn {
-      width: 58px; height: 58px; border-radius: 50%; border: none; color: #fff;
-      background: rgba(255, 255, 255, 0.16); cursor: pointer; display: grid; place-items: center;
-    }
-    .call-btn svg { width: 24px; height: 24px; }
-    .call-btn.accept { background: #16a34a; }
-    .call-btn.hangup { background: #dc2626; }
-    .call-btn.active { background: #ffffff; color: #0b1530; }
 
     /* Bottom Action Sheet & Modals */
     .modal-backdrop {
@@ -487,11 +452,6 @@
     .muted { color: var(--text-muted); font-size: 0.84rem; }
     .text-center { text-align: center; }
 
-    @media (max-width: 360px) {
-      .grid-3 { grid-template-columns: 1fr; }
-      .btn-sm { padding: 7px 10px; font-size: 0.78rem; }
-    }
-
     @media (min-width: 768px) {
       #app { max-width: 680px; margin: 0 auto; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
       .fab { right: calc(50% - 320px); }
@@ -514,8 +474,6 @@
       </div>
     </div>
     <div class="btn-row" id="topbar-actions" style="gap:2px;flex-wrap:nowrap;">
-      <button class="icon-btn hidden" id="btn-chat-audio" aria-label="Audio Call"></button>
-      <button class="icon-btn hidden" id="btn-chat-video" aria-label="Video Call"></button>
       <button class="icon-btn hidden" id="btn-chat-more" aria-label="Options"></button>
       <button class="icon-btn" id="btn-top-search" aria-label="Find People"></button>
       <button class="icon-btn" id="btn-top-notif" aria-label="Notifications">
@@ -536,7 +494,7 @@
       <div class="splash-bar"><div class="splash-bar-fill"></div></div>
     </div>
     <div style="padding-bottom:14px;">
-      <div class="muted" style="font-size:0.78rem;">Fast Messaging & Business</div>
+      <div class="muted" style="font-size:0.78rem;">Fast Messaging Test Build</div>
       <div style="font-weight:800;color:var(--primary);letter-spacing:0.4px;font-size:0.9rem;">BANGLADESH</div>
     </div>
   </section>
@@ -549,12 +507,12 @@
       </div>
       <h1 style="font-size:2rem;font-weight:800;letter-spacing:-0.4px;margin-bottom:8px;" data-i18n="appName">Ek Kotha</h1>
       <p class="muted" style="max-width:340px;margin-bottom:22px;line-height:1.5;" data-i18n="welcomeTag">
-        Fast, lightweight text messaging, video links, crystal-clear calls, and group tools built for Bangladesh.
+        Fast, lightweight text messaging, video links & groups built for Bangladesh.
       </p>
       <div class="auth-card">
         <div class="card-soft text-center" style="margin-bottom:18px;">
-          <div style="font-weight:700;font-size:0.94rem;margin-bottom:4px;color:var(--primary);" data-i18n="textOnlyBadge">Text, Video Links, Groups & Live Calls</div>
-          <div class="muted" data-i18n="textOnlyDesc">Zero photo or file uploads. Safe and fast on mobile data.</div>
+          <div style="font-weight:700;font-size:0.94rem;margin-bottom:4px;color:var(--primary);" data-i18n="textOnlyBadge">Messaging & Notifications Test</div>
+          <div class="muted" data-i18n="textOnlyDesc">Lightweight real-time messaging. Safe and fast on mobile data.</div>
         </div>
         <button class="btn" id="go-register" data-i18n="createAccount" style="margin-bottom:10px;">Create Account</button>
         <button class="btn btn-outline" id="go-login" data-i18n="login">Login</button>
@@ -580,9 +538,6 @@
         <div class="field"><label data-i18n="password">Password (min 6 chars)</label><input id="reg-pass" type="password" required minlength="6" /></div>
         <button class="btn" id="btn-register-submit" type="submit" data-i18n="registerBtn">Register</button>
       </form>
-      <p class="muted" style="margin-top:12px;font-size:0.78rem;line-height:1.4;">
-        Phone OTP requires Firebase Phone Auth & reCAPTCHA billing configuration. Email & Password login is active.
-      </p>
     </div>
   </section>
 
@@ -615,7 +570,6 @@
       <button class="filter-chip active" data-filter="all" data-i18n="filterAll">All</button>
       <button class="filter-chip" data-filter="unread" id="chip-unread">Unread</button>
       <button class="filter-chip" data-filter="groups">Groups</button>
-      <button class="filter-chip" data-filter="business" data-i18n="business">Business</button>
     </div>
 
     <div id="push-prompt-card" class="wa-banner-strip hidden" style="background:var(--primary-soft);">
@@ -623,21 +577,10 @@
         <div class="wa-banner-ico" id="ico-banner-bell"></div>
         <div style="min-width:0;">
           <div style="font-weight:700;font-size:0.88rem;" data-i18n="enablePushTitle">Enable Notifications</div>
-          <div class="list-sub" data-i18n="enablePushDesc">Get alerts for new messages and calls</div>
+          <div class="list-sub" data-i18n="enablePushDesc">Get alerts for new messages</div>
         </div>
       </div>
       <button class="btn btn-sm" id="btn-enable-push" data-i18n="enableBtn">Enable</button>
-    </div>
-
-    <div class="wa-banner-strip" id="home-announce-strip" data-nav="screen-notifications">
-      <div class="wa-banner-left">
-        <div class="wa-banner-ico" id="ico-banner-announce"></div>
-        <div style="min-width:0;flex:1;">
-          <div style="font-weight:700;font-size:0.9rem;" data-i18n="announcements">Announcements & Updates</div>
-          <div class="list-sub" id="home-latest-announce">No new announcements</div>
-        </div>
-      </div>
-      <span id="ico-banner-chev" style="color:var(--text-muted);"></span>
     </div>
 
     <div id="chat-list-container"></div>
@@ -653,8 +596,6 @@
     <div class="chat-messages" id="chat-messages-box"></div>
     <button class="scroll-bottom-btn hidden" id="btn-scroll-bottom" aria-label="Scroll to latest"></button>
     <div class="chat-composer">
-      <div id="chat-biz-label-bar" class="quick-chips hidden"></div>
-      <div id="chat-quick-replies" class="quick-chips hidden"></div>
       <div id="reply-preview" class="reply-banner hidden">
         <div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
           <strong id="reply-preview-name"></strong>: <span id="reply-preview-text"></span>
@@ -685,10 +626,8 @@
       <p id="up-status" class="muted" style="margin-top:12px;line-height:1.45;word-break:break-word;">Available on Ek Kotha</p>
     </div>
 
-    <div class="grid-3" style="margin-bottom:12px;">
+    <div style="margin-bottom:12px;">
       <button class="btn" id="btn-up-chat"></button>
-      <button class="btn btn-soft" id="btn-up-audio"></button>
-      <button class="btn btn-soft" id="btn-up-video"></button>
     </div>
 
     <div class="settings-group">
@@ -697,7 +636,7 @@
           <div class="setting-ico" id="up-ico-block" style="background:var(--danger-soft);color:var(--danger);"></div>
           <div>
             <div class="list-title" id="up-block-title">Block User</div>
-            <div class="list-sub" id="up-block-sub">Stop receiving messages or calls</div>
+            <div class="list-sub" id="up-block-sub">Stop receiving messages</div>
           </div>
         </div>
         <span class="ico-chev" style="color:var(--text-muted);"></span>
@@ -755,16 +694,7 @@
     </div>
   </section>
 
-  <!-- 8. CALL HISTORY -->
-  <section id="screen-calls" class="screen">
-    <div class="list-top" style="margin-bottom:12px;">
-      <h3 data-i18n="callHistory">Call History</h3>
-      <button class="btn btn-sm" data-nav="screen-search" id="btn-calls-new">+ New Call</button>
-    </div>
-    <div id="call-history-list"></div>
-  </section>
-
-  <!-- 9. CONTACTS / USER SEARCH -->
+  <!-- 8. CONTACTS / USER SEARCH -->
   <section id="screen-search" class="screen">
     <div class="list-item" id="btn-open-new-group" style="background:var(--primary-soft);border-color:transparent;">
       <div class="avatar" id="ico-new-grp-av" style="background:var(--primary);width:44px;height:44px;"></div>
@@ -777,116 +707,16 @@
     <div id="user-search-results"></div>
   </section>
 
-  <!-- 10. NOTIFICATIONS & ANNOUNCEMENTS -->
+  <!-- 9. NOTIFICATIONS -->
   <section id="screen-notifications" class="screen">
     <div class="list-top" style="margin-bottom:10px;">
       <h3 data-i18n="notifications">Notifications</h3>
       <button class="btn btn-sm btn-soft" id="btn-mark-notifs-read">Mark all read</button>
     </div>
     <div id="notifications-list"></div>
-    <div class="section-title" data-i18n="announcements">Announcements</div>
-    <div id="home-announcements"><div class="muted">No announcements.</div></div>
   </section>
 
-  <!-- 11. BUSINESS DIRECTORY -->
-  <section id="screen-business-dir" class="screen">
-    <div class="card" style="background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border:none;">
-      <div class="list-top">
-        <div style="min-width:0;flex:1;">
-          <div style="font-weight:800;font-size:1.05rem;" data-i18n="myBusiness">My Business Hub</div>
-          <div style="font-size:0.82rem;opacity:0.9;">Manage profile, auto-replies & subscriptions</div>
-        </div>
-        <button class="btn btn-sm" style="background:#fff;color:var(--primary);flex-shrink:0;" data-nav="screen-business-dash">Open</button>
-      </div>
-    </div>
-    <div class="field"><input id="biz-search-input" placeholder="Search businesses or category..." /></div>
-    <div id="biz-dir-list"></div>
-  </section>
-
-  <!-- 12. BUSINESS PROFILE VIEW -->
-  <section id="screen-business-profile" class="screen">
-    <div id="biz-profile-content"></div>
-  </section>
-
-  <!-- 13. BUSINESS DASHBOARD -->
-  <section id="screen-business-dash" class="screen">
-    <div class="grid-2" style="margin-bottom:12px;">
-      <div class="stat-box"><div class="stat-val" id="biz-stat-customers">0</div><div class="stat-lbl">Customers</div></div>
-      <div class="stat-box"><div class="stat-val" id="biz-stat-unread">0</div><div class="stat-lbl">Unread</div></div>
-    </div>
-    <div class="card">
-      <div class="list-top" style="margin-bottom:12px;">
-        <div><strong>Active Plan:</strong> <span id="biz-current-plan" class="pill">FREE</span></div>
-        <button class="btn btn-sm" data-nav="screen-subscriptions">Upgrade Plan</button>
-      </div>
-      <form id="form-biz-profile">
-        <div class="field"><label>Business Name</label><input id="biz-name" required maxlength="60" /></div>
-        <div class="field"><label>Business Username</label><input id="biz-username" required pattern="[a-z0-9_]{3,20}" autocapitalize="none" /></div>
-        <div class="field"><label>Category</label>
-          <select id="biz-category">
-            <option>Retail & Grocery</option><option>Food & Restaurant</option>
-            <option>Fashion & Clothing</option><option>Electronics & Repair</option>
-            <option>Health & Pharmacy</option><option>Education & Services</option><option>Other</option>
-          </select>
-        </div>
-        <div class="field"><label>Contact Info</label><input id="biz-contact" placeholder="017XXXXXXXX" /></div>
-        <div class="field"><label>Location Text</label><input id="biz-location" placeholder="Dhanmondi, Dhaka" /></div>
-        <div class="field"><label>Opening Hours</label><input id="biz-hours" placeholder="9:00 AM - 9:00 PM" /></div>
-        <div class="field"><label>Description</label><textarea id="biz-desc"></textarea></div>
-        <div class="field"><label>Welcome Auto-Message (STARTER/PRO)</label><textarea id="biz-welcome"></textarea></div>
-        <div class="field"><label>Away Auto-Message (STARTER/PRO)</label><textarea id="biz-away"></textarea></div>
-        <div class="field" style="display:flex;align-items:center;gap:8px;">
-          <input type="checkbox" id="biz-away-enabled" style="width:auto;" />
-          <label for="biz-away-enabled" style="margin:0;">Enable Away Auto-Reply</label>
-        </div>
-        <button class="btn" id="btn-biz-save" type="submit">Save Business Profile</button>
-      </form>
-    </div>
-    <div class="card">
-      <h4 style="margin-bottom:8px;">Quick Replies (STARTER/PRO)</h4>
-      <div class="field"><input id="qr-title" placeholder="Shortcut title (e.g. Price)" /></div>
-      <div class="field"><input id="qr-text" placeholder="Reply text..." /></div>
-      <button class="btn btn-sm btn-soft" id="btn-add-qr">+ Add Quick Reply</button>
-      <div id="biz-qr-list" style="margin-top:10px;"></div>
-    </div>
-  </section>
-
-  <!-- 14. SUBSCRIPTION PLANS -->
-  <section id="screen-subscriptions" class="screen">
-    <h3 style="margin-bottom:10px;" data-i18n="plans">Business Subscription Plans</h3>
-    <div class="card-soft muted" style="margin-bottom:12px;">
-      Paid plans are activated <strong>only after manual bKash verification</strong> by an administrator.
-    </div>
-    <div id="plans-container"></div>
-  </section>
-
-  <!-- 15. MANUAL bKash PAYMENT -->
-  <section id="screen-payment" class="screen">
-    <div class="card">
-      <h3 style="margin-bottom:6px;">Manual bKash Payment</h3>
-      <p class="muted" style="margin-bottom:10px;">
-        Send Money / Payment to the destination number below (subject to confirmation that the account holder is authorized to receive business payments):
-      </p>
-      <div class="card-soft text-center">
-        <div class="muted">bKash Destination Number</div>
-        <div id="pay-bkash-number" style="font-size:1.5rem;font-weight:800;color:var(--primary);letter-spacing:1px;margin:4px 0;">01999809730</div>
-        <button class="btn btn-sm btn-soft" type="button" id="btn-copy-bkash" style="margin-bottom:8px;">Copy Number</button>
-        <div>Selected Plan: <strong id="pay-plan-name">STARTER</strong> — <strong id="pay-plan-amount">299 BDT</strong></div>
-      </div>
-      <form id="form-payment">
-        <div class="field"><label>Your Sender bKash Number</label><input id="pay-sender" required pattern="01[3-9][0-9]{8}" placeholder="01XXXXXXXXX" /></div>
-        <div class="field"><label>bKash Transaction ID (TrxID)</label><input id="pay-trxid" required minlength="6" maxlength="20" placeholder="e.g. BK8X92LM10" /></div>
-        <button class="btn" id="btn-pay-submit" type="submit">Submit for Verification</button>
-      </form>
-      <p class="muted" style="margin-top:10px;font-size:0.78rem;">
-        Security Notice: Never enter your bKash PIN or OTP anywhere. Automatic verification requires an official bKash Merchant Checkout API integration.
-      </p>
-    </div>
-    <div class="section-title">My Payment Requests</div>
-    <div id="my-payments-list"></div>
-  </section>
-
-  <!-- 16. USER PROFILE -->
+  <!-- 10. USER PROFILE -->
   <section id="screen-profile" class="screen">
     <div class="card text-center">
       <div id="prof-avatar" class="avatar avatar-lg" style="margin:0 auto 10px;">U</div>
@@ -902,7 +732,6 @@
       </form>
     </div>
     <div class="btn-row" style="margin-bottom:12px;">
-      <button class="btn btn-soft" style="flex:1;" data-nav="screen-subscriptions" data-i18n="plans">Plans</button>
       <button class="btn btn-soft" style="flex:1;" data-nav="screen-settings" data-i18n="settings">Settings</button>
     </div>
     <button class="btn btn-danger" id="btn-logout" style="margin-bottom:10px;" data-i18n="logout">Logout</button>
@@ -911,7 +740,7 @@
     <div id="blocked-users-list"></div>
   </section>
 
-  <!-- 17. SETTINGS SCREEN -->
+  <!-- 11. SETTINGS SCREEN -->
   <section id="screen-settings" class="screen">
     <div class="settings-group">
       <div class="setting-row" data-nav="screen-profile">
@@ -963,9 +792,9 @@
       <div class="setting-row" id="btn-settings-push">
         <div class="setting-left">
           <div class="setting-ico" id="set-ico-push"></div>
-          <div><div class="list-title">Push Notifications & FCM</div><div class="list-sub" id="set-push-status">Checking...</div></div>
+          <div><div class="list-title">Notifications & Service Worker</div><div class="list-sub" id="set-push-status">Checking...</div></div>
         </div>
-        <span class="pill">Sync</span>
+        <span class="pill">Enable</span>
       </div>
       <div class="setting-row" id="btn-settings-reset">
         <div class="setting-left">
@@ -977,7 +806,7 @@
       <div class="setting-row" id="btn-clear-cache">
         <div class="setting-left">
           <div class="setting-ico" id="set-ico-trash"></div>
-          <div><div class="list-title">Clear Local Preferences</div><div class="list-sub">Reset local theme & payment cache</div></div>
+          <div><div class="list-title">Clear Local Preferences</div><div class="list-sub">Reset local theme & font cache</div></div>
         </div>
         <span class="ico-chev" style="color:var(--text-muted);"></span>
       </div>
@@ -989,10 +818,6 @@
         <span class="ico-chev" style="color:var(--danger);"></span>
       </div>
     </div>
-
-    <div class="card-soft muted" style="font-size:0.8rem;line-height:1.45;">
-      <strong>Privacy & Encryption:</strong> Messages and calls use TLS / DTLS-SRTP encryption in transit. Server-stored chat history supports search and notifications and does not use custom E2EE.
-    </div>
   </section>
 
   <!-- BOTTOM NAVIGATION -->
@@ -1002,13 +827,9 @@
       <span data-i18n="chats">Chats</span>
       <span class="badge hidden" id="nav-unread-badge">0</span>
     </button>
-    <button class="nav-item" data-nav="screen-calls">
-      <span class="nav-pill" id="nav-ico-calls"></span>
-      <span data-i18n="calls">Calls</span>
-    </button>
-    <button class="nav-item" data-nav="screen-business-dir">
-      <span class="nav-pill" id="nav-ico-biz"></span>
-      <span data-i18n="business">Business</span>
+    <button class="nav-item" data-nav="screen-search">
+      <span class="nav-pill" id="nav-ico-people"></span>
+      <span data-i18n="people">People</span>
     </button>
     <button class="nav-item" data-nav="screen-notifications">
       <span class="nav-pill" id="nav-ico-alerts"></span>
@@ -1019,41 +840,6 @@
       <span data-i18n="profile">Profile</span>
     </button>
   </nav>
-
-  <!-- INCOMING CALL OVERLAY -->
-  <div id="overlay-incoming" class="overlay hidden">
-    <div class="text-center" style="margin-top:30px;">
-      <div class="pill" id="inc-call-type" style="background:rgba(255,255,255,0.16);color:#fff;">AUDIO CALL</div>
-      <div class="avatar avatar-lg" id="inc-call-avatar" style="margin:24px auto 14px;background:var(--primary);">?</div>
-      <h2 id="inc-call-name">Caller</h2>
-      <p style="opacity:0.8;margin-top:6px;">Incoming call on Ek Kotha...</p>
-    </div>
-    <div class="call-controls" style="margin-bottom:30px;">
-      <button class="call-btn hangup" id="btn-reject-call" aria-label="Reject"></button>
-      <button class="call-btn accept" id="btn-accept-call" aria-label="Accept"></button>
-    </div>
-  </div>
-
-  <!-- ACTIVE AUDIO / VIDEO CALL OVERLAY -->
-  <div id="overlay-active-call" class="overlay hidden">
-    <div class="text-center">
-      <div id="act-call-name" style="font-size:1.25rem;font-weight:700;">Peer</div>
-      <div id="act-call-status" style="font-size:0.9rem;opacity:0.8;margin-top:3px;">Calling...</div>
-    </div>
-    <div id="audio-stage" class="text-center" style="margin:auto 0;">
-      <div class="avatar avatar-lg" id="act-call-avatar" style="width:96px;height:96px;font-size:2rem;margin:0 auto;background:var(--primary);">P</div>
-    </div>
-    <div id="video-stage" class="video-stage hidden">
-      <video id="remote-video" autoplay playsinline></video>
-      <video id="local-video" autoplay playsinline muted></video>
-    </div>
-    <audio id="remote-audio" autoplay></audio>
-    <div class="call-controls">
-      <button class="call-btn" id="btn-toggle-mic" aria-label="Mute"></button>
-      <button class="call-btn hidden" id="btn-toggle-cam" aria-label="Camera"></button>
-      <button class="call-btn hangup" id="btn-end-call" aria-label="End Call"></button>
-    </div>
-  </div>
 
   <!-- BOTTOM ACTION SHEET -->
   <div id="action-sheet-backdrop" class="modal-backdrop hidden">
@@ -1106,12 +892,12 @@ import {
   EmailAuthProvider, reauthenticateWithCredential
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
-  getDatabase, ref, set, get, push, update, remove, onValue, onChildAdded,
-  query, orderByChild, equalTo, limitToLast, onDisconnect, serverTimestamp
+  getDatabase, ref, set, get, push, update, remove, onValue,
+  query, orderByChild, limitToLast, onDisconnect, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { getMessaging, getToken, onMessage, isSupported } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
 
-/* ================= FIREBASE CONFIG (Project: my-to-up) ================= */
+/* ================= FIREBASE CONFIG ================= */
 const firebaseConfig = {
   apiKey: "AIzaSyAchpbEfFNjdFXjxTi6FGsthmaWullsaiM",
   authDomain: "my-to-up.firebaseapp.com",
@@ -1141,11 +927,9 @@ const SVG_PATHS = {
   search: `<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>`,
   bell: `<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>`,
   settings: `<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>`,
-  phone: `<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>`,
   video: `<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>`,
   more: `<circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/>`,
   chat: `<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>`,
-  biz: `<path d="M3 9l1-5h16l1 5"/><path d="M4 9v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"/><path d="M9 21V13h6v8"/>`,
   users: `<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>`,
   user: `<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>`,
   send: `<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>`,
@@ -1155,16 +939,12 @@ const SVG_PATHS = {
   checkDouble: `<polyline points="18 6 7 17 2 12"/><polyline points="22 10 13 19 11 17"/>`,
   chevron: `<polyline points="9 18 15 12 9 6"/>`,
   chevronDown: `<polyline points="6 9 12 15 18 9"/>`,
-  megaphone: `<path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>`,
-  mic: `<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/>`,
-  hangup: `<path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.11 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/>`,
   block: `<circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>`,
   flag: `<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>`,
   trash: `<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/>`,
   reply: `<polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/>`,
   share: `<polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/>`,
   copy: `<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>`,
-  verified: `<path d="M12 2l2.4 2.4h3.4v3.4L20.2 10l-2.4 2.4v3.4h-3.4L12 18.2l-2.4-2.4H6.2v-3.4L3.8 10l2.4-2.4V4.4h3.4z"/><polyline points="9 10.5 11 12.5 15 8.5"/>`,
   globe: `<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>`,
   moon: `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`,
   shield: `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>`,
@@ -1194,31 +974,21 @@ function mountStaticIcons() {
   document.getElementById("btn-back").innerHTML = iconSvg("back");
   document.getElementById("reg-back-ico").innerHTML = iconSvg("back");
   document.getElementById("login-back-ico").innerHTML = iconSvg("back");
-  document.getElementById("btn-chat-audio").innerHTML = iconSvg("phone");
-  document.getElementById("btn-chat-video").innerHTML = iconSvg("video");
   document.getElementById("btn-chat-more").innerHTML = iconSvg("more");
   document.getElementById("btn-top-search").innerHTML = iconSvg("search");
   document.getElementById("ico-top-bell").innerHTML = iconSvg("bell");
   document.getElementById("btn-top-settings").innerHTML = iconSvg("settings");
   document.getElementById("ico-home-search").innerHTML = iconSvg("search", 18);
   document.getElementById("ico-banner-bell").innerHTML = iconSvg("bell", 18);
-  document.getElementById("ico-banner-announce").innerHTML = iconSvg("megaphone", 18);
-  document.getElementById("ico-banner-chev").innerHTML = iconSvg("chevron", 18);
   document.getElementById("fab-new-chat").innerHTML = iconSvg("plus", 26);
   document.getElementById("btn-scroll-bottom").innerHTML = iconSvg("chevronDown", 20);
   document.getElementById("btn-cancel-reply").innerHTML = iconSvg("x", 16);
   document.getElementById("btn-send-msg").innerHTML = iconSvg("send", 19);
   document.getElementById("ico-new-grp-av").innerHTML = iconSvg("users", 20, "#ffffff");
   document.getElementById("nav-ico-chats").innerHTML = iconSvg("chat");
-  document.getElementById("nav-ico-calls").innerHTML = iconSvg("phone");
-  document.getElementById("nav-ico-biz").innerHTML = iconSvg("biz");
+  document.getElementById("nav-ico-people").innerHTML = iconSvg("users");
   document.getElementById("nav-ico-alerts").innerHTML = iconSvg("bell");
   document.getElementById("nav-ico-profile").innerHTML = iconSvg("user");
-  document.getElementById("btn-reject-call").innerHTML = iconSvg("x", 24);
-  document.getElementById("btn-accept-call").innerHTML = iconSvg("phone", 24);
-  document.getElementById("btn-toggle-mic").innerHTML = iconSvg("mic", 22);
-  document.getElementById("btn-toggle-cam").innerHTML = iconSvg("video", 22);
-  document.getElementById("btn-end-call").innerHTML = iconSvg("hangup", 22);
   document.getElementById("btn-close-onetime").innerHTML = iconSvg("x", 18);
   document.getElementById("welcome-lang-btn").innerHTML = `${iconSvg("globe", 16)} বাংলা / EN`;
   document.getElementById("welcome-theme-btn").innerHTML = `${iconSvg("moon", 16)} Theme`;
@@ -1230,9 +1000,7 @@ function mountStaticIcons() {
   document.getElementById("set-ico-lock").innerHTML = iconSvg("lock");
   document.getElementById("set-ico-trash").innerHTML = iconSvg("trash");
   document.getElementById("set-ico-del-acc").innerHTML = iconSvg("userX");
-  document.getElementById("btn-up-chat").innerHTML = `${iconSvg("chat", 17)} <span>Message</span>`;
-  document.getElementById("btn-up-audio").innerHTML = `${iconSvg("phone", 17)} <span>Call</span>`;
-  document.getElementById("btn-up-video").innerHTML = `${iconSvg("video", 17)} <span>Video</span>`;
+  document.getElementById("btn-up-chat").innerHTML = `${iconSvg("chat", 17)} <span>Send Message</span>`;
   document.getElementById("up-ico-block").innerHTML = iconSvg("block");
   document.getElementById("up-ico-report").innerHTML = iconSvg("flag");
   document.querySelectorAll(".ico-chev").forEach((c) => c.innerHTML = iconSvg("chevron", 18));
@@ -1242,31 +1010,29 @@ function mountStaticIcons() {
 const I18N = {
   en: {
     appName: "Ek Kotha",
-    welcomeTag: "Fast, lightweight text messaging, video links, crystal-clear calls, and group tools built for Bangladesh.",
-    textOnlyBadge: "Text, Video Links, Groups & Live Calls",
-    textOnlyDesc: "Zero photo or file uploads. Safe and fast on mobile data.",
+    welcomeTag: "Fast, lightweight text messaging, video links & groups built for Bangladesh.",
+    textOnlyBadge: "Messaging & Notifications Test",
+    textOnlyDesc: "Lightweight real-time messaging. Safe and fast on mobile data.",
     createAccount: "Create Account", login: "Login", displayName: "Display Name",
     username: "Username (lowercase, no spaces)", email: "Email", password: "Password (min 6 chars)",
     registerBtn: "Register", forgotPass: "Forgot Password?", filterAll: "All",
-    enablePushTitle: "Enable Notifications", enablePushDesc: "Get alerts for new messages and calls",
-    enableBtn: "Enable", announcements: "Announcements & Updates", loadOlder: "Load older messages",
-    callHistory: "Call History", notifications: "Notifications", myBusiness: "My Business Hub",
-    plans: "Subscription Plans", settings: "Settings", logout: "Logout",
-    chats: "Chats", calls: "Calls", business: "Business", alerts: "Alerts", profile: "Profile"
+    enablePushTitle: "Enable Notifications", enablePushDesc: "Get alerts for new messages",
+    enableBtn: "Enable", loadOlder: "Load older messages",
+    notifications: "Notifications", settings: "Settings", logout: "Logout",
+    chats: "Chats", people: "People", alerts: "Alerts", profile: "Profile"
   },
   bn: {
     appName: "এক কথা",
-    welcomeTag: "বাংলাদেশের জন্য দ্রুত টেক্সট মেসেজিং, ভিডিও লিংক শেয়ার, গ্রুপ ও ক্লিয়ার কলিং প্ল্যাটফর্ম।",
-    textOnlyBadge: "টেক্সট, ভিডিও লিংক, গ্রুপ চ্যাট ও লাইভ কল",
-    textOnlyDesc: "ছবি বা ফাইল আপলোড নেই। নিরাপদ ও মোবাইল ডেটা সাশ্রয়ী।",
+    welcomeTag: "বাংলাদেশের জন্য দ্রুত টেক্সট মেসেজিং, ভিডিও লিংক শেয়ার ও গ্রুপ চ্যাট।",
+    textOnlyBadge: "মেসেজিং ও নোটিফিকেশন টেস্ট",
+    textOnlyDesc: "সহজ ও রিয়েলটাইম মেসেজিং। নিরাপদ ও মোবাইল ডেটা সাশ্রয়ী।",
     createAccount: "নতুন অ্যাকাউন্ট", login: "লগইন", displayName: "আপনার নাম",
     username: "ইউজারনেম (ইংরেজি ছোট হাতের)", email: "ইমেইল", password: "পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)",
     registerBtn: "নিবন্ধন করুন", forgotPass: "পাসওয়ার্ড ভুলে গেছেন?", filterAll: "সবগুলো",
-    enablePushTitle: "নোটিফিকেশন চালু করুন", enablePushDesc: "নতুন মেসেজ বা কল এলে তাৎক্ষণিক অ্যালার্ট পান",
-    enableBtn: "চালু করুন", announcements: "ঘোষণা ও আপডেট", loadOlder: "পুরনো মেসেজ দেখুন",
-    callHistory: "কল হিস্ট্রি", notifications: "নোটিফিকেশন", myBusiness: "আমার বিজনেস হাব",
-    plans: "সাবস্ক্রিপশন প্ল্যান", settings: "সেটিংস", logout: "লগআউট",
-    chats: "চ্যাট", calls: "কল", business: "বিজনেস", alerts: "অ্যালার্ট", profile: "প্রোফাইল"
+    enablePushTitle: "নোটিফিকেশন চালু করুন", enablePushDesc: "নতুন মেসেজ এলে তাৎক্ষণিক অ্যালার্ট পান",
+    enableBtn: "চালু করুন", loadOlder: "পুরনো মেসেজ দেখুন",
+    notifications: "নোটিফিকেশন", settings: "সেটিংস", logout: "লগআউট",
+    chats: "চ্যাট", people: "ইউজার", alerts: "অ্যালার্ট", profile: "প্রোফাইল"
   }
 };
 
@@ -1279,14 +1045,11 @@ const state = {
   soundEnabled: localStorage.getItem("ek_sound") !== "false",
   fontSize: localStorage.getItem("ek_font") || "medium",
   oneTimeComposer: false, messaging: null, swReg: null, usersCache: {}, conversations: {}, blocks: {},
-  adminSettings: { bkashNumber: "01999809730", plans: { FREE: 0, STARTER: 299, PRO: 799 } },
   activeConvId: null, activePeerId: null, viewingProfileUid: null, replyTo: null, msgLimit: 30,
   triedReadIds: new Set(), unsubs: [], chatUnsub: null, convUnsub: null,
-  pc: null, localStream: null, activeCallId: null, callTimerInt: null, callRingTimeout: null, callSeconds: 0,
-  callUnsubs: [], incomingCallData: null, selectedPlanForPay: "STARTER", groupPickSelected: new Set()
+  groupPickSelected: new Set()
 };
 const convDetailUnsubs = {};
-let pendingCandidates = [];
 
 /* ================= HELPERS & PREFERENCES ================= */
 const $ = (id) => document.getElementById(id);
@@ -1319,7 +1082,6 @@ const fmtDate = (ts) => {
   return d.toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" });
 };
 const personalConvId = (u1, u2) => (u1 < u2 ? `${u1}_${u2}` : `${u2}_${u1}`);
-const bizConvId = (bizId, custId) => `biz_${bizId}_${custId}`;
 
 function playChime() {
   if (!state.soundEnabled) return;
@@ -1402,14 +1164,12 @@ if ("serviceWorker" in navigator) {
 
 /* ================= NAVIGATION & MOBILE BACK BUTTON ================= */
 const SCREEN_TITLES = {
-  "screen-home": "Ek Kotha", "screen-calls": "Calls", "screen-search": "Find People",
-  "screen-new-group": "New Group", "screen-group-info": "Group Info", "screen-user-profile": "Profile",
-  "screen-notifications": "Alerts & Updates", "screen-business-dir": "Business",
-  "screen-business-profile": "Business Profile", "screen-business-dash": "Business Hub",
-  "screen-subscriptions": "Plans", "screen-payment": "bKash Payment",
+  "screen-home": "Ek Kotha", "screen-search": "Find People",
+  "screen-new-group": "New Group", "screen-group-info": "Group Info",
+  "screen-user-profile": "Profile", "screen-notifications": "Alerts",
   "screen-profile": "Profile", "screen-settings": "Settings"
 };
-const ROOT_TABS = new Set(["screen-home", "screen-calls", "screen-business-dir", "screen-notifications", "screen-profile"]);
+const ROOT_TABS = new Set(["screen-home", "screen-search", "screen-notifications", "screen-profile"]);
 const NO_NAV_SCREENS = new Set(["screen-splash", "screen-welcome", "screen-register", "screen-login", "screen-chat-room", "screen-new-group", "screen-group-info", "screen-user-profile"]);
 
 function refreshChatRoomTopbar() {
@@ -1472,15 +1232,12 @@ function navigate(screenId, pushHist = true) {
 
   if (authed) {
     const isChat = screenId === "screen-chat-room";
-    const isGroupChat = isChat && state.conversations[state.activeConvId]?.type === "group";
     $("btn-back").classList.toggle("hidden", ROOT_TABS.has(screenId));
     $("topbar-logo-img")?.classList.toggle("hidden", isChat || screenId !== "screen-home");
     $("topbar-avatar").classList.toggle("hidden", !isChat);
     $("topbar-sub").classList.toggle("hidden", !isChat);
     $("topbar-title").classList.toggle("chat-mode", isChat);
 
-    $("btn-chat-audio").classList.toggle("hidden", !isChat || isGroupChat);
-    $("btn-chat-video").classList.toggle("hidden", !isChat || isGroupChat);
     $("btn-chat-more").classList.toggle("hidden", !isChat);
     $("btn-top-search").classList.toggle("hidden", isChat);
     $("btn-top-notif").classList.toggle("hidden", isChat);
@@ -1494,10 +1251,6 @@ function navigate(screenId, pushHist = true) {
   if (screenId === "screen-search") loadAndRenderUserSearch();
   if (screenId === "screen-new-group") loadNewGroupScreen();
   if (screenId === "screen-group-info") renderGroupInfo();
-  if (screenId === "screen-business-dir") loadBusinessDirectory();
-  if (screenId === "screen-business-dash") loadBusinessDashboard();
-  if (screenId === "screen-subscriptions") renderPlans();
-  if (screenId === "screen-payment") loadPaymentScreen();
   if (screenId === "screen-profile") renderProfileScreen();
   if (screenId === "screen-settings") renderSettingsScreen();
 }
@@ -1646,7 +1399,7 @@ $("btn-logout").onclick = async () => {
   await signOut(auth);
 };
 
-/* ================= DELETE ACCOUNT (REAUTH FIRST) ================= */
+/* ================= DELETE ACCOUNT ================= */
 function openDeleteAccountModal() {
   if (!state.user) return;
   $("del-acc-pass").value = "";
@@ -1675,9 +1428,7 @@ $("btn-confirm-del-acc").onclick = async () => {
       remove(ref(db, `userConversations/${uid}`)).catch(() => {}),
       remove(ref(db, `userTokens/${uid}`)).catch(() => {}),
       remove(ref(db, `userBlocks/${uid}`)).catch(() => {}),
-      remove(ref(db, `notifications/${uid}`)).catch(() => {}),
-      remove(ref(db, `callHistory/${uid}`)).catch(() => {}),
-      remove(ref(db, `businessProfiles/${uid}`)).catch(() => {})
+      remove(ref(db, `notifications/${uid}`)).catch(() => {})
     ]);
     await state.user.delete();
     $("delete-account-modal").classList.add("hidden");
@@ -1719,21 +1470,15 @@ async function bootSignedInUser(user) {
     if (state.profile.blocked) { toast("Your account has been suspended."); await signOut(auth); return; }
 
     setupPresence(user.uid);
-    loadAdminSettings();
     subscribeBlocks(user.uid);
     subscribeConversations(user.uid);
-    subscribeCalls(user.uid);
-    subscribeCallHistory(user.uid);
     subscribeNotifications(user.uid);
-    subscribeAnnouncements();
     initFCM();
 
     const params = new URLSearchParams(location.search);
     const openChatParam = params.get("chat");
-    const openCallParam = params.get("callId");
     navigate("screen-home", false);
     if (openChatParam) openConversationById(openChatParam);
-    if (openCallParam) openIncomingCallById(openCallParam);
   } catch (err) {
     toast("Database error: " + err.message);
     navigate("screen-welcome", false);
@@ -1760,13 +1505,6 @@ function setupPresence(uid) {
   state.unsubs.push(unsub);
 }
 
-function loadAdminSettings() {
-  const unsub = onValue(ref(db, "adminSettings"), (snap) => {
-    if (snap.exists()) state.adminSettings = { ...state.adminSettings, ...snap.val() };
-  });
-  state.unsubs.push(unsub);
-}
-
 function subscribeBlocks(uid) {
   const unsub = onValue(ref(db, `userBlocks/${uid}`), (snap) => {
     state.blocks = snap.val() || {};
@@ -1775,46 +1513,8 @@ function subscribeBlocks(uid) {
   state.unsubs.push(unsub);
 }
 
-function subscribeAnnouncements() {
-  const unsub = onValue(query(ref(db, "announcements"), limitToLast(5)), (snap) => {
-    const box = $("home-announcements"); box.innerHTML = "";
-    const items = []; snap.forEach((c) => items.push(c.val()));
-    if (!items.length) {
-      box.appendChild(el("div", "muted", "No announcements."));
-      $("home-latest-announce").textContent = "No new announcements";
-      return;
-    }
-    const rev = items.reverse();
-    $("home-latest-announce").textContent = `${rev[0].title}: ${rev[0].body}`;
-    rev.forEach((a) => {
-      const card = el("div", "card-soft");
-      card.appendChild(el("div", "list-title", a.title));
-      card.appendChild(el("div", "muted", a.body));
-      box.appendChild(card);
-    });
-  });
-  state.unsubs.push(unsub);
-}
-
-/* ================= NOTIFICATIONS & VERCEL PUSH API ================= */
-async function sendPushViaApi(targets, data) {
-  if (!state.user) return;
-  const uids = (Array.isArray(targets) ? targets : [targets]).filter((id) => id && id !== state.user.uid);
-  if (!uids.length) return;
-  try {
-    const idToken = await state.user.getIdToken();
-    await fetch("/api/push", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${idToken}`
-      },
-      body: JSON.stringify({ targetUids: uids, ...data })
-    });
-  } catch (_) {}
-}
-
-async function sendUserNotification(targetUid, title, body, type, convId = "", skipPush = false) {
+/* ================= NOTIFICATIONS & SERVICE WORKER ================= */
+async function sendUserNotification(targetUid, title, body, type, convId = "") {
   if (!state.user || !targetUid || targetUid === state.user.uid) return;
   try {
     const nRef = push(ref(db, `notifications/${targetUid}`));
@@ -1828,9 +1528,6 @@ async function sendUserNotification(targetUid, title, body, type, convId = "", s
       read: false,
       createdAt: serverTimestamp()
     });
-    if (!skipPush) {
-      sendPushViaApi(targetUid, { notifId: nRef.key, title, body, type, convId });
-    }
   } catch (_) {}
 }
 
@@ -1846,14 +1543,8 @@ async function initFCM() {
       const title = data.title || payload.notification?.title || "Ek Kotha";
       const body = data.body || payload.notification?.body || "New notification";
       const convId = data.convId;
-      const callId = data.callId;
       const notifId = data.notifId;
 
-      if (callId) {
-        playChime();
-        openIncomingCallById(callId);
-        return;
-      }
       if (notifId) {
         if (state.seenNotifIds.has(notifId)) return;
         state.seenNotifIds.add(notifId);
@@ -1864,7 +1555,6 @@ async function initFCM() {
     });
     navigator.serviceWorker.addEventListener("message", (ev) => {
       if (ev.data?.type === "OPEN_CONV" && ev.data.convId) openConversationById(ev.data.convId);
-      if (ev.data?.type === "OPEN_CALL" && ev.data.callId) openIncomingCallById(ev.data.callId);
     });
   } catch (_) {}
   updatePushStatusUI();
@@ -1918,7 +1608,10 @@ function subscribeNotifications(uid) {
               reg.showNotification(v.title, {
                 body: v.body,
                 icon: "https://i.postimg.cc/qvP4tgS2/20261115-084841.png",
+                badge: "https://i.postimg.cc/qvP4tgS2/20261115-084841.png",
+                vibrate: [200, 100, 200],
                 tag: v.convId || v.id,
+                renotify: true,
                 data: { convId: v.convId || "" }
               });
             }).catch(() => {});
@@ -1935,7 +1628,7 @@ function subscribeNotifications(uid) {
       av.style.width = "40px"; av.style.height = "40px";
       av.style.background = n.read ? "var(--surface-2)" : "var(--primary-soft)";
       av.style.color = n.read ? "var(--text-muted)" : "var(--primary)";
-      av.innerHTML = iconSvg(n.type === "call" ? "phone" : "bell", 18);
+      av.innerHTML = iconSvg("bell", 18);
       const body = el("div", "list-body");
       body.appendChild(el("div", "list-title", n.title));
       body.appendChild(el("div", "list-sub", n.body));
@@ -1989,13 +1682,9 @@ function filterAndRenderUsers() {
     const body = el("div", "list-body");
     body.appendChild(el("div", "list-title", dName));
     body.appendChild(el("div", "list-sub", `@${u.username || "user"} • ${u.status || ""}`));
-    const actions = el("div", "btn-row"); actions.style.flexShrink = "0"; actions.style.flexWrap = "nowrap";
     const chatBtn = el("button", "btn btn-sm", "Chat");
     chatBtn.onclick = (e) => { e.stopPropagation(); startPersonalChat(u); };
-    const callBtn = el("button", "btn btn-sm btn-soft"); callBtn.innerHTML = iconSvg("phone", 16);
-    callBtn.onclick = (e) => { e.stopPropagation(); initiateCall(u.uid, dName, "audio"); };
-    actions.append(chatBtn, callBtn);
-    row.append(av, body, actions);
+    row.append(av, body, chatBtn);
     row.onclick = () => openUserProfile(u.uid);
     box.appendChild(row);
   });
@@ -2005,7 +1694,7 @@ $("user-search-input").oninput = filterAndRenderUsers;
 function refreshUserProfileBlockRow(uid) {
   const isBlocked = !!state.blocks[uid];
   $("up-block-title").textContent = isBlocked ? "Unblock User" : "Block User";
-  $("up-block-sub").textContent = isBlocked ? "Allow messages and calls again" : "Stop receiving messages or calls";
+  $("up-block-sub").textContent = isBlocked ? "Allow messages again" : "Stop receiving messages";
 }
 
 async function openUserProfile(targetUid) {
@@ -2030,8 +1719,6 @@ async function openUserProfile(targetUid) {
   refreshUserProfileBlockRow(targetUid);
 
   $("btn-up-chat").onclick = () => startPersonalChat(u);
-  $("btn-up-audio").onclick = () => initiateCall(targetUid, dName, "audio");
-  $("btn-up-video").onclick = () => initiateCall(targetUid, dName, "video");
   $("btn-up-block").onclick = () => toggleBlockUser(targetUid, dName);
   $("btn-up-report").onclick = () => openUserReportReasons(targetUid);
   navigate("screen-user-profile");
@@ -2122,14 +1809,10 @@ $("btn-create-group-submit").onclick = async () => {
       participants, participantMeta, lastMessage: `${myName} created group "${name}"`,
       lastSenderId: uid, lastTimestamp: Date.now(), unread
     });
-    const otherMembers = Object.keys(participants).filter((mid) => mid !== uid);
     await Promise.all(Object.keys(participants).map(async (mid) => {
       await set(ref(db, `userConversations/${mid}/${cid}`), true).catch(() => {});
-      if (mid !== uid) await sendUserNotification(mid, name, `${myName} added you to group "${name}"`, "message", cid, true);
+      if (mid !== uid) await sendUserNotification(mid, name, `${myName} added you to group "${name}"`, "message", cid);
     }));
-    if (otherMembers.length) {
-      sendPushViaApi(otherMembers, { title: name, body: `${myName} added you to group "${name}"`, type: "message", convId: cid });
-    }
     toast("Group created!");
     openChatRoom(cid, null);
   } catch (err) { toast("Could not create group: " + err.message); }
@@ -2312,7 +1995,6 @@ function renderChatList() {
 
     if (state.chatFilter === "unread" && unread === 0) return;
     if (state.chatFilter === "groups" && !isGroup) return;
-    if (state.chatFilter === "business" && conv.type !== "business") return;
 
     const meta = isGroup
       ? { name: conv.groupName || "Group", color: pickColor(conv.groupName) }
@@ -2326,12 +2008,11 @@ function renderChatList() {
     const body = el("div", "list-body");
     const top = el("div", "list-top");
     const titleEl = el("div", "list-title");
-    if (conv.type === "business" || isGroup) {
-      const icoSpan = el("span"); icoSpan.style.color = "var(--primary)"; icoSpan.innerHTML = iconSvg(isGroup ? "users" : "biz", 14);
+    if (isGroup) {
+      const icoSpan = el("span"); icoSpan.style.color = "var(--primary)"; icoSpan.innerHTML = iconSvg("users", 14);
       titleEl.appendChild(icoSpan);
     }
     titleEl.appendChild(document.createTextNode(meta.name || "User"));
-    if (conv.label) titleEl.appendChild(el("span", "pill", conv.label));
 
     const timeEl = el("div", "msg-meta", fmtTime(conv.lastTimestamp));
     if (unread > 0) timeEl.style.color = "var(--primary)";
@@ -2379,7 +2060,7 @@ async function startPersonalChat(peer) {
     if (!exists) { try { exists = (await get(cRef)).exists(); } catch (_) { exists = false; } }
     if (!exists) {
       const newConv = {
-        id: cid, type: "personal", businessId: "", participants: { [uid]: true, [peer.uid]: true },
+        id: cid, type: "personal", participants: { [uid]: true, [peer.uid]: true },
         participantMeta: {
           [uid]: { name: myName, username: myUsername, color: myColor },
           [peer.uid]: { name: peerName, username: peer.username || "", color: peer.avatarColor || "#0038d8" }
@@ -2421,8 +2102,6 @@ async function openChatRoom(cid, peerId) {
   $("btn-onetime-toggle").classList.remove("active");
   $("msg-input").placeholder = "Message or paste a video link...";
   $("reply-preview").classList.add("hidden");
-  $("chat-quick-replies").classList.add("hidden");
-  $("chat-biz-label-bar").classList.add("hidden");
 
   let conv = state.conversations[cid];
   if (!conv) {
@@ -2449,33 +2128,6 @@ async function openChatRoom(cid, peerId) {
       state.usersCache[peerId] = u;
       if (state.screen === "screen-chat-room") refreshChatRoomTopbar();
     });
-  }
-
-  if (conv?.type === "business" && conv.businessId === state.user.uid) {
-    try {
-      const bizSnap = await get(ref(db, `businessProfiles/${state.user.uid}`));
-      if (bizSnap.exists()) {
-        const biz = bizSnap.val();
-        if ((biz.plan === "STARTER" || biz.plan === "PRO") && biz.quickReplies) {
-          const qrBox = $("chat-quick-replies"); qrBox.innerHTML = "";
-          Object.values(biz.quickReplies).forEach((q) => {
-            const c = el("button", "chip", q.title); c.type = "button";
-            c.onclick = () => { $("msg-input").value = q.text; $("msg-input").focus(); };
-            qrBox.appendChild(c);
-          });
-          if (qrBox.children.length) qrBox.classList.remove("hidden");
-        }
-        if (biz.plan === "PRO") {
-          const lbBox = $("chat-biz-label-bar"); lbBox.innerHTML = "";
-          ["New Order", "Pending", "Paid", "VIP", "Clear"].forEach((lbl) => {
-            const b = el("button", "chip", lbl); b.type = "button";
-            b.onclick = async () => { await update(ref(db, `conversations/${cid}`), { label: lbl === "Clear" ? "" : lbl }); toast(`Label updated: ${lbl}`); };
-            lbBox.appendChild(b);
-          });
-          lbBox.classList.remove("hidden");
-        }
-      }
-    } catch (_) {}
   }
 
   convRoomUnsub = onValue(ref(db, `conversations/${cid}`), (s) => {
@@ -2594,7 +2246,7 @@ function listenMessages(cid) {
       }
 
       const footer = el("div", "bubble-footer");
-      footer.appendChild(document.createTextNode(`${m.isAuto ? "Auto • " : ""}${fmtTime(m.timestamp)}`));
+      footer.appendChild(document.createTextNode(fmtTime(m.timestamp)));
       if (isMe && !m.deletedForEveryone) {
         const tick = el("span"); tick.style.display = "inline-flex";
         tick.innerHTML = iconSvg(m.status === "read" ? "checkDouble" : "check", 13, m.status === "read" ? "#93c5fd" : "currentColor");
@@ -2720,7 +2372,7 @@ async function openSharePicker(m) {
         if (!exists) { try { exists = (await get(cRef)).exists(); } catch (_) { exists = false; } }
         if (!exists) {
           await set(cRef, {
-            id: cid, type: "personal", businessId: "", participants: { [state.user.uid]: true, [t.user.uid]: true },
+            id: cid, type: "personal", participants: { [state.user.uid]: true, [t.user.uid]: true },
             participantMeta: {
               [state.user.uid]: { name: state.profile?.displayName || "User", username: state.profile?.username || "user", color: state.profile?.avatarColor || "#0038d8" },
               [t.user.uid]: { name: t.user.displayName || "User", username: t.user.username || "", color: t.user.avatarColor || "#0038d8" }
@@ -2740,14 +2392,14 @@ async function openSharePicker(m) {
 async function forwardTextToConv(cid, text, peerId) {
   const uid = state.user.uid, myName = state.profile?.displayName || "User";
   const msgRef = push(ref(db, `messages/${cid}`)), ts = Date.now();
-  await set(msgRef, { id: msgRef.key, senderId: uid, text, timestamp: ts, status: "sent", isAuto: false, forwarded: true });
+  await set(msgRef, { id: msgRef.key, senderId: uid, text, timestamp: ts, status: "sent", forwarded: true });
   let conv = state.conversations[cid] || {};
   try { const s = await get(ref(db, `conversations/${cid}`)); if (s.exists()) conv = s.val(); } catch (_) {}
   if (conv.type === "group") {
     const unreadUpdates = {}, members = Object.keys(conv.participants || {}).filter((mid) => mid !== uid);
     members.forEach((mid) => { unreadUpdates[`unread/${mid}`] = (conv.unread?.[mid] || 0) + 1; });
     await update(ref(db, `conversations/${cid}`), { lastMessage: `${myName}: ${text.slice(0, 60)}`, lastSenderId: uid, lastTimestamp: ts, ...unreadUpdates });
-    if (members.length) sendPushViaApi(members.slice(0, 20), { title: conv.groupName || "Group", body: `${myName}: ${text.slice(0, 60)}`, type: "message", convId: cid });
+    members.slice(0, 20).forEach((mid) => sendUserNotification(mid, conv.groupName || "Group", `${myName}: ${text.slice(0, 60)}`, "message", cid));
   } else if (peerId) {
     await update(ref(db, `conversations/${cid}`), { lastMessage: text.slice(0, 80), lastSenderId: uid, lastTimestamp: ts, [`unread/${peerId}`]: (conv.unread?.[peerId] || 0) + 1 });
     await sendUserNotification(peerId, myName, `${myName} shared a message with you.`, "message", cid);
@@ -2790,11 +2442,11 @@ $("form-send-msg").onsubmit = async (e) => {
     }
     let conv = state.conversations[cid] || {};
     try { const convSnap = await get(ref(db, `conversations/${cid}`)); if (convSnap.exists()) conv = convSnap.val(); } catch (_) {}
-    const isGroup = conv.type === "group", isFirstMsg = !conv.lastMessage;
+    const isGroup = conv.type === "group";
 
     const msgRef = push(ref(db, `messages/${cid}`));
     const msgObj = {
-      id: msgRef.key, senderId: uid, text, timestamp: Date.now(), status: "sent", isAuto: false,
+      id: msgRef.key, senderId: uid, text, timestamp: Date.now(), status: "sent",
       ...(isOneTime ? { oneTime: true, oneTimeOpened: false } : {})
     };
     if (state.replyTo && !isOneTime) msgObj.replyTo = state.replyTo;
@@ -2806,31 +2458,12 @@ $("form-send-msg").onsubmit = async (e) => {
       const unreadUpdates = {}, members = Object.keys(conv.participants || {}).filter((mid) => mid !== uid);
       members.forEach((mid) => { unreadUpdates[`unread/${mid}`] = (conv.unread?.[mid] || 0) + 1; });
       await update(ref(db, `conversations/${cid}`), { lastMessage: `${myName}: ${previewTxt.slice(0, 60)}`, lastSenderId: uid, lastTimestamp: msgObj.timestamp, ...unreadUpdates });
-      members.slice(0, 20).forEach((mid) => sendUserNotification(mid, conv.groupName || "Group", `${myName}: ${previewTxt}`, "message", cid, true));
-      if (members.length) {
-        sendPushViaApi(members.slice(0, 20), { title: conv.groupName || "Group", body: `${myName}: ${previewTxt}`, type: "message", convId: cid });
-      }
+      members.slice(0, 20).forEach((mid) => sendUserNotification(mid, conv.groupName || "Group", `${myName}: ${previewTxt}`, "message", cid));
     } else if (peerId) {
       await update(ref(db, `conversations/${cid}`), { lastMessage: previewTxt, lastSenderId: uid, lastTimestamp: msgObj.timestamp, [`unread/${peerId}`]: (conv.unread?.[peerId] || 0) + 1, [`typing/${uid}`]: false });
       await set(ref(db, `userConversations/${uid}/${cid}`), true).catch(() => {});
       await set(ref(db, `userConversations/${peerId}/${cid}`), true).catch(() => {});
       await sendUserNotification(peerId, myName, `${myName}: ${previewTxt}`, "message", cid);
-
-      if (conv.type === "business" && conv.businessId && uid !== conv.businessId) {
-        try {
-          const bizSnap = await get(ref(db, `businessProfiles/${conv.businessId}`));
-          if (bizSnap.exists()) {
-            const biz = bizSnap.val();
-            if (biz.plan === "STARTER" || biz.plan === "PRO") {
-              const autoText = (biz.awayEnabled && biz.awayMsg) ? biz.awayMsg : (isFirstMsg && biz.welcomeMsg ? biz.welcomeMsg : "");
-              if (autoText) {
-                const aRef = push(ref(db, `messages/${cid}`));
-                await set(aRef, { id: aRef.key, senderId: conv.businessId, text: autoText, timestamp: Date.now() + 10, status: "sent", isAuto: true });
-              }
-            }
-          }
-        } catch (_) {}
-      }
     }
   } catch (err) {
     $("msg-input").value = text;
@@ -2897,471 +2530,6 @@ async function submitReport(reason, msgObj = null, explicitUid = null) {
     toast("Report submitted to Ek Kotha safety team.");
   } catch (err) { toast("Report failed: " + err.message); }
 }
-
-/* ================= WEBRTC AUDIO & VIDEO CALLING ================= */
-// নোট: বিদেশ (যেমন ওমান) বা মোবাইল ডেটায় কল শতভাগ কানেক্ট করতে চাইলে Metered.ca থেকে ফ্রি TURN সার্ভার নিয়ে এখানে যোগ করবে
-const ICE_CONFIG = {
-  iceServers: [
-    { urls: "stun:stun.l.google.com:19302" },
-    { urls: "stun:stun1.l.google.com:19302" },
-    { urls: "stun:stun2.l.google.com:19302" }
-  ]
-};
-
-async function safeAddIceCandidate(cand) {
-  if (!state.pc || !cand) return;
-  if (state.pc.remoteDescription && state.pc.remoteDescription.type) {
-    await state.pc.addIceCandidate(new RTCIceCandidate(cand)).catch(() => {});
-  } else {
-    pendingCandidates.push(cand);
-  }
-}
-
-async function flushPendingCandidates() {
-  const list = [...pendingCandidates];
-  pendingCandidates = [];
-  for (const c of list) {
-    await state.pc?.addIceCandidate(new RTCIceCandidate(c)).catch(() => {});
-  }
-}
-
-$("btn-chat-audio").onclick = () => { if (state.activePeerId) initiateCall(state.activePeerId, $("topbar-title").textContent, "audio"); };
-$("btn-chat-video").onclick = () => { if (state.activePeerId) initiateCall(state.activePeerId, $("topbar-title").textContent, "video"); };
-
-async function initiateCall(calleeId, calleeName, type) {
-  if (!calleeId) return;
-  if (state.activeCallId) return toast("Already in a call.");
-  if (state.blocks[calleeId]) return toast("Unblock user before calling.");
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return toast("Open in Chrome (HTTPS / localhost) for audio & video calls.");
-
-  try {
-    state.localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: type === "video" });
-  } catch (_) {
-    return toast("Mic/Camera permission denied or blocked in WebView.");
-  }
-
-  const callRef = push(ref(db, "calls")), callId = callRef.key;
-  state.activeCallId = callId;
-  pendingCandidates = [];
-  showActiveCallUI(calleeName, type, "Calling...");
-
-  try {
-    state.pc = new RTCPeerConnection(ICE_CONFIG);
-    state.localStream.getTracks().forEach((t) => state.pc.addTrack(t, state.localStream));
-    if (type === "video") $("local-video").srcObject = state.localStream;
-
-    state.pc.ontrack = (ev) => {
-      if (type === "video") $("remote-video").srcObject = ev.streams[0];
-      else $("remote-audio").srcObject = ev.streams[0];
-    };
-    state.pc.onicecandidate = (ev) => { if (ev.candidate) push(ref(db, `calls/${callId}/callerCandidates`), ev.candidate.toJSON()); };
-    state.pc.onconnectionstatechange = () => {
-      if (state.pc?.connectionState === "failed") toast("Connection failed (TURN relay may be needed on mobile network).");
-    };
-
-    const offer = await state.pc.createOffer();
-    await state.pc.setLocalDescription(offer);
-    await set(callRef, {
-      id: callId, callerId: state.user.uid, callerName: state.profile?.displayName || "User",
-      calleeId, calleeName, type, status: "ringing", offer: { type: offer.type, sdp: offer.sdp }, createdAt: serverTimestamp()
-    });
-    await sendUserNotification(calleeId, "Incoming Call", `${state.profile?.displayName || "Someone"} is calling (${type})`, "call", "", true);
-    sendPushViaApi(calleeId, {
-      title: `Incoming ${type === "video" ? "Video" : "Audio"} Call`,
-      body: `${state.profile?.displayName || "Someone"} is calling you on Ek Kotha...`,
-      type: "incoming_call",
-      callId
-    });
-
-    clearTimeout(state.callRingTimeout);
-    state.callRingTimeout = setTimeout(async () => {
-      if (state.activeCallId === callId && state.callSeconds === 0) {
-        await update(ref(db, `calls/${callId}`), { status: "ended" }).catch(() => {});
-        await sendUserNotification(calleeId, "Missed Call", `You missed a ${type} call from ${state.profile?.displayName || "User"}.`, "call");
-        toast("No answer.");
-        await finishCallCleanup(callId, calleeId, calleeName, type, "outgoing", "missed");
-      }
-    }, 60000);
-
-    const u1 = onValue(ref(db, `calls/${callId}`), async (snap) => {
-      const data = snap.val(); if (!data || !state.pc) return;
-      if (data.answer && !state.pc.currentRemoteDescription) {
-        clearTimeout(state.callRingTimeout);
-        await state.pc.setRemoteDescription(new RTCSessionDescription(data.answer)).catch(() => {});
-        await flushPendingCandidates();
-        startCallTimer();
-      }
-      if (data.status === "rejected" || data.status === "ended") {
-        await finishCallCleanup(callId, calleeId, calleeName, type, "outgoing", data.status === "rejected" ? "rejected" : (state.callSeconds > 0 ? "ended" : "missed"));
-      }
-    });
-    const u2 = onChildAdded(ref(db, `calls/${callId}/calleeCandidates`), (snap) => {
-      if (snap.exists()) safeAddIceCandidate(snap.val());
-    });
-    state.callUnsubs.push(u1, u2);
-  } catch (err) {
-    toast("Call failed: " + err.message);
-    await finishCallCleanup(callId, "", calleeName, type, "outgoing", "failed");
-  }
-}
-
-async function openIncomingCallById(callId) {
-  if (!callId || state.activeCallId) return;
-  try {
-    const snap = await get(ref(db, `calls/${callId}`));
-    if (!snap.exists()) return toast("Call has ended.");
-    const incoming = snap.val();
-    if (incoming.calleeId !== state.user?.uid) return;
-    if (incoming.status !== "ringing") return toast(`Call already ${incoming.status}.`);
-    state.incomingCallData = incoming;
-    $("inc-call-type").textContent = incoming.type === "video" ? "VIDEO CALL" : "AUDIO CALL";
-    $("inc-call-name").textContent = incoming.callerName || "Caller";
-    $("inc-call-avatar").textContent = initials(incoming.callerName);
-    $("overlay-incoming").classList.remove("hidden");
-  } catch (_) {}
-}
-
-function subscribeCalls(uid) {
-  const q = query(ref(db, "calls"), orderByChild("calleeId"), equalTo(uid));
-  const unsub = onValue(q, (snap) => {
-    let incoming = null;
-    const now = Date.now();
-    snap.forEach((c) => {
-      const v = c.val();
-      if (v.status === "ringing" && (!v.createdAt || (now - v.createdAt < 65000))) incoming = v;
-    });
-    if (incoming && !state.activeCallId) {
-      state.incomingCallData = incoming;
-      $("inc-call-type").textContent = incoming.type === "video" ? "VIDEO CALL" : "AUDIO CALL";
-      $("inc-call-name").textContent = incoming.callerName;
-      $("inc-call-avatar").textContent = initials(incoming.callerName);
-      $("overlay-incoming").classList.remove("hidden");
-    } else if (!incoming) {
-      $("overlay-incoming").classList.add("hidden");
-      state.incomingCallData = null;
-    }
-  });
-  state.unsubs.push(unsub);
-}
-
-$("btn-reject-call").onclick = async () => {
-  const call = state.incomingCallData; $("overlay-incoming").classList.add("hidden");
-  if (!call) return;
-  await update(ref(db, `calls/${call.id}`), { status: "rejected" }).catch(() => {});
-  await logCallRecord(state.user.uid, call.id, call.callerId, call.callerName, call.type, "incoming", "rejected", 0);
-};
-
-$("btn-accept-call").onclick = async () => {
-  const call = state.incomingCallData; if (!call) return;
-  $("overlay-incoming").classList.add("hidden");
-  try {
-    state.localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: call.type === "video" });
-  } catch (_) {
-    await update(ref(db, `calls/${call.id}`), { status: "rejected" }).catch(() => {});
-    return toast("Microphone/Camera permission denied.");
-  }
-
-  state.activeCallId = call.id;
-  pendingCandidates = [];
-  showActiveCallUI(call.callerName, call.type, "Connecting...");
-  try {
-    state.pc = new RTCPeerConnection(ICE_CONFIG);
-    state.localStream.getTracks().forEach((t) => state.pc.addTrack(t, state.localStream));
-    if (call.type === "video") $("local-video").srcObject = state.localStream;
-    state.pc.ontrack = (ev) => {
-      if (call.type === "video") $("remote-video").srcObject = ev.streams[0];
-      else $("remote-audio").srcObject = ev.streams[0];
-    };
-    state.pc.onicecandidate = (ev) => { if (ev.candidate) push(ref(db, `calls/${call.id}/calleeCandidates`), ev.candidate.toJSON()); };
-
-    const u1 = onChildAdded(ref(db, `calls/${call.id}/callerCandidates`), (snap) => {
-      if (snap.exists()) safeAddIceCandidate(snap.val());
-    });
-    const u2 = onValue(ref(db, `calls/${call.id}/status`), (s) => {
-      if (s.val() === "ended") finishCallCleanup(call.id, call.callerId, call.callerName, call.type, "incoming", "ended");
-    });
-    state.callUnsubs.push(u1, u2);
-
-    await state.pc.setRemoteDescription(new RTCSessionDescription(call.offer));
-    await flushPendingCandidates();
-    const answer = await state.pc.createAnswer();
-    await state.pc.setLocalDescription(answer);
-    await update(ref(db, `calls/${call.id}`), { answer: { type: answer.type, sdp: answer.sdp }, status: "accepted" });
-    startCallTimer();
-  } catch (err) {
-    toast("Call error: " + err.message);
-    await finishCallCleanup(call.id, "", call.callerName, call.type, "incoming", "failed");
-  }
-};
-
-$("btn-end-call").onclick = async () => {
-  if (!state.activeCallId) return;
-  const cid = state.activeCallId;
-  let c = null; try { c = (await get(ref(db, `calls/${cid}`))).val(); } catch (_) {}
-  await update(ref(db, `calls/${cid}`), { status: "ended" }).catch(() => {});
-  if (c) {
-    const isCaller = c.callerId === state.user.uid, status = state.callSeconds > 0 ? "ended" : "missed";
-    if (isCaller && status === "missed") await sendUserNotification(c.calleeId, "Missed Call", `You missed a ${c.type} call from ${state.profile?.displayName || "User"}.`, "call");
-    await finishCallCleanup(cid, isCaller ? c.calleeId : c.callerId, isCaller ? c.calleeName : c.callerName, c.type, isCaller ? "outgoing" : "incoming", status);
-  } else await finishCallCleanup(cid, "", "Peer", "audio", "outgoing", "ended");
-};
-
-function showActiveCallUI(name, type, status) {
-  $("act-call-name").textContent = name; $("act-call-avatar").textContent = initials(name); $("act-call-status").textContent = status;
-  $("video-stage").classList.toggle("hidden", type !== "video");
-  $("audio-stage").classList.toggle("hidden", type === "video");
-  $("btn-toggle-cam").classList.toggle("hidden", type !== "video");
-  $("overlay-active-call").classList.remove("hidden");
-}
-
-function startCallTimer() {
-  clearInterval(state.callTimerInt); state.callSeconds = 0;
-  state.callTimerInt = setInterval(() => {
-    state.callSeconds++;
-    $("act-call-status").textContent = `${String(Math.floor(state.callSeconds / 60)).padStart(2, "0")}:${String(state.callSeconds % 60).padStart(2, "0")}`;
-  }, 1000);
-}
-
-$("btn-toggle-mic").onclick = () => {
-  const track = state.localStream?.getAudioTracks()[0]; if (!track) return;
-  track.enabled = !track.enabled; $("btn-toggle-mic").classList.toggle("active", !track.enabled);
-};
-$("btn-toggle-cam").onclick = () => {
-  const track = state.localStream?.getVideoTracks()[0]; if (!track) return;
-  track.enabled = !track.enabled; $("btn-toggle-cam").classList.toggle("active", !track.enabled);
-};
-
-async function finishCallCleanup(callId, peerId, peerName, type, direction, status) {
-  if (!state.activeCallId) return;
-  state.activeCallId = null;
-  const dur = state.callSeconds;
-  clearTimeout(state.callRingTimeout); state.callRingTimeout = null;
-  clearInterval(state.callTimerInt); state.callSeconds = 0;
-  pendingCandidates = [];
-  state.callUnsubs.forEach((u) => u()); state.callUnsubs = [];
-  if (state.localStream) { state.localStream.getTracks().forEach((t) => t.stop()); state.localStream = null; }
-  if (state.pc) { state.pc.close(); state.pc = null; }
-  $("remote-video").srcObject = null; $("local-video").srcObject = null; $("remote-audio").srcObject = null;
-  $("btn-toggle-mic").classList.remove("active");
-  $("btn-toggle-cam").classList.remove("active");
-  $("overlay-active-call").classList.add("hidden");
-  if (peerId) await logCallRecord(state.user.uid, callId, peerId, peerName, type, direction, status, dur);
-  setTimeout(() => remove(ref(db, `calls/${callId}`)).catch(() => {}), 2500);
-}
-
-async function logCallRecord(uid, callId, peerId, peerName, type, direction, status, durationSec) {
-  try {
-    const rRef = push(ref(db, `callHistory/${uid}`));
-    await set(rRef, { id: rRef.key, callId, peerId, peerName, type, direction, status, durationSec, timestamp: Date.now() });
-  } catch (_) {}
-}
-
-function subscribeCallHistory(uid) {
-  const unsub = onValue(query(ref(db, `callHistory/${uid}`), limitToLast(30)), (snap) => {
-    const box = $("call-history-list"); box.innerHTML = "";
-    const list = []; snap.forEach((c) => list.push(c.val()));
-    if (!list.length) { box.appendChild(el("div", "muted text-center", "No call history yet.")); return; }
-    list.reverse().forEach((r) => {
-      const item = el("div", "list-item");
-      const av = el("div", "avatar"); av.innerHTML = iconSvg(r.type === "video" ? "video" : "phone", 20);
-      av.style.background = r.status === "missed" || r.status === "rejected" ? "var(--danger)" : "var(--primary)";
-      const body = el("div", "list-body");
-      body.appendChild(el("div", "list-title", r.peerName || "User"));
-      body.appendChild(el("div", "list-sub", `${r.direction} • ${r.status} • ${r.durationSec || 0}s • ${fmtTime(r.timestamp)}`));
-      const btn = el("button", "btn btn-sm btn-soft"); btn.innerHTML = iconSvg(r.type === "video" ? "video" : "phone", 16);
-      btn.onclick = (e) => { e.stopPropagation(); initiateCall(r.peerId, r.peerName, r.type); };
-      item.append(av, body, btn);
-      item.onclick = () => { if (r.peerId) openUserProfile(r.peerId); };
-      box.appendChild(item);
-    });
-  });
-  state.unsubs.push(unsub);
-}
-
-/* ================= BUSINESS SYSTEM ================= */
-async function loadBusinessDirectory() {
-  const qText = ($("biz-search-input").value || "").trim().toLowerCase(), box = $("biz-dir-list");
-  box.innerHTML = "";
-  try {
-    const snap = await get(ref(db, "businessProfiles")), items = [];
-    snap.forEach((c) => {
-      const b = c.val(); if (!b) return;
-      if (!qText || (b.name || "").toLowerCase().includes(qText) || (b.category || "").toLowerCase().includes(qText)) items.push(b);
-    });
-    if (!items.length) { box.appendChild(el("div", "muted text-center", "No businesses listed yet.")); return; }
-    items.forEach((b) => {
-      const row = el("div", "list-item");
-      const av = el("div", "avatar", initials(b.name)); av.style.background = pickColor(b.username || b.name);
-      const body = el("div", "list-body");
-      const title = el("div", "list-title"); title.appendChild(document.createTextNode(b.name || "Business"));
-      if (b.verified) { const vSpan = el("span"); vSpan.style.color = "var(--primary)"; vSpan.innerHTML = iconSvg("verified", 16); title.appendChild(vSpan); }
-      body.append(title, el("div", "list-sub", `${b.category || "Business"} • ${b.location || "Bangladesh"}`));
-      row.append(av, body); row.onclick = () => openBusinessProfile(b); box.appendChild(row);
-    });
-  } catch (_) { box.appendChild(el("div", "muted text-center", "Could not load businesses.")); }
-}
-$("biz-search-input").oninput = loadBusinessDirectory;
-
-function openBusinessProfile(b) {
-  const box = $("biz-profile-content"); box.innerHTML = "";
-  const card = el("div", "card");
-  const title = el("h2", "list-title", b.name || "Business"); title.style.fontSize = "1.25rem";
-  if (b.verified) { const vSpan = el("span"); vSpan.style.color = "var(--primary)"; vSpan.innerHTML = iconSvg("verified", 18); title.appendChild(vSpan); }
-  card.appendChild(title);
-  card.appendChild(el("div", "muted", `@${b.username || "biz"} • ${b.category || "Other"}`));
-  const desc = el("p", "", b.description || "No description provided."); desc.style.margin = "12px 0"; card.appendChild(desc);
-  card.appendChild(el("div", "list-sub", `Location: ${b.location || "-"}`));
-  card.appendChild(el("div", "list-sub", `Hours: ${b.hours || "-"}`));
-  card.appendChild(el("div", "list-sub", `Contact: ${b.contact || "-"}`));
-  if (b.ownerUid && b.ownerUid !== state.user.uid) {
-    const btn = el("button", "btn", "Message Business"); btn.style.marginTop = "14px";
-    btn.onclick = () => startBusinessChat(b); card.appendChild(btn);
-  }
-  box.appendChild(card); navigate("screen-business-profile");
-}
-
-async function startBusinessChat(b) {
-  const uid = state.user.uid, cid = bizConvId(b.ownerUid, uid), cRef = ref(db, `conversations/${cid}`);
-  let exists = !!state.conversations[cid];
-  if (!exists) { try { exists = (await get(cRef)).exists(); } catch (_) { exists = false; } }
-  if (!exists) {
-    await set(cRef, {
-      id: cid, type: "business", businessId: b.ownerUid, participants: { [uid]: true, [b.ownerUid]: true },
-      participantMeta: {
-        [uid]: { name: state.profile?.displayName || "User", username: state.profile?.username || "user", color: state.profile?.avatarColor || "#0038d8" },
-        [b.ownerUid]: { name: b.name, username: b.username, color: pickColor(b.username) }
-      },
-      lastMessage: "", lastSenderId: "", lastTimestamp: Date.now(), unread: { [uid]: 0, [b.ownerUid]: 0 }
-    });
-  }
-  await set(ref(db, `userConversations/${uid}/${cid}`), true);
-  await set(ref(db, `userConversations/${b.ownerUid}/${cid}`), true).catch(() => {});
-  openChatRoom(cid, b.ownerUid);
-}
-
-async function loadBusinessDashboard() {
-  const uid = state.user.uid, bizConvs = Object.values(state.conversations).filter((c) => c.type === "business" && c.businessId === uid);
-  $("biz-stat-customers").textContent = bizConvs.length;
-  $("biz-stat-unread").textContent = bizConvs.reduce((acc, c) => acc + (c.unread?.[uid] || 0), 0);
-  try {
-    const snap = await get(ref(db, `businessProfiles/${uid}`));
-    if (snap.exists()) {
-      const b = snap.val();
-      $("biz-current-plan").textContent = b.plan || "FREE";
-      $("biz-name").value = b.name || ""; $("biz-username").value = b.username || "";
-      $("biz-category").value = b.category || "Other"; $("biz-contact").value = b.contact || "";
-      $("biz-location").value = b.location || ""; $("biz-hours").value = b.hours || "";
-      $("biz-desc").value = b.description || ""; $("biz-welcome").value = b.welcomeMsg || "";
-      $("biz-away").value = b.awayMsg || ""; $("biz-away-enabled").checked = !!b.awayEnabled;
-      renderQuickReplies(b.quickReplies || {});
-    } else { $("biz-current-plan").textContent = "FREE"; $("biz-qr-list").innerHTML = ""; }
-  } catch (_) {}
-}
-
-$("form-biz-profile").onsubmit = async (e) => {
-  e.preventDefault();
-  const btn = $("btn-biz-save"); btn.disabled = true;
-  try {
-    const uid = state.user.uid;
-    let existing = null; try { existing = (await get(ref(db, `businessProfiles/${uid}`))).val(); } catch (_) {}
-    await set(ref(db, `businessProfiles/${uid}`), {
-      ownerUid: uid, name: $("biz-name").value.trim(), username: $("biz-username").value.trim().toLowerCase(),
-      category: $("biz-category").value, contact: $("biz-contact").value.trim(),
-      location: $("biz-location").value.trim(), hours: $("biz-hours").value.trim(),
-      description: $("biz-desc").value.trim(), welcomeMsg: $("biz-welcome").value.trim(),
-      awayMsg: $("biz-away").value.trim(), awayEnabled: $("biz-away-enabled").checked,
-      verified: existing ? !!existing.verified : false, plan: existing ? existing.plan : "FREE",
-      quickReplies: existing?.quickReplies || {}, createdAt: existing ? existing.createdAt : Date.now()
-    });
-    toast("Business profile saved!");
-  } catch (err) { toast("Save failed: " + err.message); }
-  finally { btn.disabled = false; }
-};
-
-function renderQuickReplies(qr) {
-  const box = $("biz-qr-list"); box.innerHTML = "";
-  Object.entries(qr).forEach(([k, v]) => {
-    const row = el("div", "list-top"); row.style.padding = "6px 0";
-    row.appendChild(el("div", "muted", `${v.title}: ${v.text}`));
-    const del = el("button", "btn btn-sm btn-danger"); del.innerHTML = iconSvg("x", 14);
-    del.onclick = async () => { await remove(ref(db, `businessProfiles/${state.user.uid}/quickReplies/${k}`)); loadBusinessDashboard(); };
-    row.appendChild(del); box.appendChild(row);
-  });
-}
-
-$("btn-add-qr").onclick = async () => {
-  const title = $("qr-title").value.trim(), text = $("qr-text").value.trim();
-  if (!title || !text) return toast("Enter title and reply text.");
-  if (!(await get(ref(db, `businessProfiles/${state.user.uid}`))).exists()) return toast("Save your business profile first.");
-  await push(ref(db, `businessProfiles/${state.user.uid}/quickReplies`), { title, text });
-  $("qr-title").value = ""; $("qr-text").value = ""; loadBusinessDashboard();
-};
-
-/* ================= SUBSCRIPTIONS & MANUAL bKash ================= */
-function renderPlans() {
-  const prices = state.adminSettings.plans || { FREE: 0, STARTER: 299, PRO: 799 };
-  const plans = [
-    { id: "FREE", price: prices.FREE || 0, feats: ["Basic business profile", "Limited customer chats", "Basic messaging"] },
-    { id: "STARTER", price: prices.STARTER || 299, feats: ["More customer conversations", "Quick replies", "Welcome & Away messages", "Basic statistics"] },
-    { id: "PRO", price: prices.PRO || 799, feats: ["Advanced statistics", "Customer labels", "Priority business support"] }
-  ];
-  const box = $("plans-container"); box.innerHTML = "";
-  plans.forEach((p) => {
-    const card = el("div", "card"); card.appendChild(el("h3", "", `${p.id} — ${p.price} BDT / month`));
-    const ul = el("ul"); ul.style.margin = "8px 0 12px 18px";
-    p.feats.forEach((f) => ul.appendChild(el("li", "muted", f))); card.appendChild(ul);
-    if (p.id !== "FREE") {
-      const btn = el("button", "btn btn-sm", `Select ${p.id}`);
-      btn.onclick = () => { state.selectedPlanForPay = p.id; navigate("screen-payment"); };
-      card.appendChild(btn);
-    }
-    box.appendChild(card);
-  });
-}
-
-$("btn-copy-bkash").onclick = async () => {
-  const num = $("pay-bkash-number").textContent.trim();
-  try { await navigator.clipboard.writeText(num); toast("bKash number copied!"); } catch (_) { toast("Copy number: " + num); }
-};
-
-async function loadPaymentScreen() {
-  const num = state.adminSettings.bkashNumber || "01999809730", prices = state.adminSettings.plans || { STARTER: 299, PRO: 799 };
-  $("pay-bkash-number").textContent = num; $("pay-plan-name").textContent = state.selectedPlanForPay;
-  $("pay-plan-amount").textContent = `${prices[state.selectedPlanForPay] || 0} BDT`;
-
-  const box = $("my-payments-list"); box.innerHTML = "";
-  const savedIds = JSON.parse(localStorage.getItem(`ek_pay_ids_${state.user.uid}`) || "[]");
-  if (!savedIds.length) { box.appendChild(el("div", "muted", "No payment requests submitted.")); return; }
-  const snaps = await Promise.all(savedIds.map((id) => get(ref(db, `paymentRequests/${id}`)).catch(() => null)));
-  const items = snaps.filter((s) => s && s.exists()).map((s) => s.val());
-  if (!items.length) { box.appendChild(el("div", "muted", "No payment requests found.")); return; }
-  items.reverse().forEach((r) => {
-    const c = el("div", "card-soft");
-    c.appendChild(el("div", "list-title", `${r.plan} (${r.amount} BDT) — ${r.status.toUpperCase()}`));
-    c.appendChild(el("div", "muted", `TrxID: ${r.trxId} • From: ${r.senderNumber}`));
-    box.appendChild(c);
-  });
-}
-
-$("form-payment").onsubmit = async (e) => {
-  e.preventDefault();
-  const btn = $("btn-pay-submit"); btn.disabled = true;
-  try {
-    const senderNumber = $("pay-sender").value.trim(), trxId = $("pay-trxid").value.trim().toUpperCase();
-    const plan = state.selectedPlanForPay, amount = (state.adminSettings.plans || {})[plan] || 299;
-    const reqRef = push(ref(db, "paymentRequests"));
-    await set(reqRef, {
-      id: reqRef.key, uid: state.user.uid, userName: state.profile?.displayName || "User", plan, amount, senderNumber, trxId,
-      bkashTarget: state.adminSettings.bkashNumber || "01999809730", status: "pending", createdAt: Date.now(), reviewedAt: 0, reviewedBy: ""
-    });
-    const key = `ek_pay_ids_${state.user.uid}`, ids = JSON.parse(localStorage.getItem(key) || "[]");
-    ids.push(reqRef.key); localStorage.setItem(key, JSON.stringify(ids));
-    $("form-payment").reset();
-    toast("Payment request submitted! Awaiting admin verification.");
-    loadPaymentScreen();
-  } catch (err) { toast("Payment submit failed: " + err.message); }
-  finally { btn.disabled = false; }
-};
 
 /* ================= PROFILE & SETTINGS ================= */
 function renderSettingsScreen() {
